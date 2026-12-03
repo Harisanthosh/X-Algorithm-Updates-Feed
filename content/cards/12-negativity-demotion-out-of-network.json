@@ -1,0 +1,52 @@
+{
+  "slug": "negativity-demotion-out-of-network",
+  "title": "X adds a switch that demotes some out of network posts",
+  "dek": "A new step cuts the score of posts from accounts you don't follow that draw many reposts per like or many link opens.",
+  "publishedAt": "2026-12-02",
+  "topics": [
+    "scoring",
+    "discovery"
+  ],
+  "commitSha": "134239e",
+  "commitDate": "2026-12-02",
+  "whatChanged": "Commit 134239e adds vm-ranker/scoring/negativity_demotion.rs, called from vm-ranker/scoring/mod.rs right after the base score and before the DPP diversity step. It only looks at posts from accounts the reader does not follow. A post is flagged when it has at least 50 likes and more than 7 reposts per 100 likes, or when its predicted chance of a link open is more than 1.5 times the median of the top 35 candidates. A flagged post keeps 0.3 of its score. The switch is off by default in vm-ranker/params.rs and home-mixer/params/param.rs, and no public test arm turns it on. These are defaults in the public repo and live settings can differ.",
+  "meaningForCreators": "If X turns this on, a post that spreads to strangers with many reposts for each like, or one that mainly pulls people to click a link, could lose most of its out of network reach. Followers are not affected by this step. Treating these patterns as negativity is a reading of the code and its name, not something X has stated, and today it is off by default.",
+  "action": "Do this: check your repost to like ratio on posts that reached strangers, and make the post itself worth a like, with the link or the share as an extra.",
+  "snippets": [
+    {
+      "path": "vm-ranker/scoring/negativity_demotion.rs",
+      "startLine": 55,
+      "endLine": 69,
+      "highlightLines": [
+        57,
+        62,
+        67
+      ],
+      "language": "rust",
+      "code": "    for (i, c) in req.candidates.iter().enumerate() {\n        let Some(score) = scores[i] else { continue };\n        if c.in_network || score <= 0.0 {\n            continue;\n        }\n        let repost_like = match (c.fav_count, c.repost_count) {\n            (Some(likes), Some(reposts)) if likes >= config.min_likes.max(1) => {\n                reposts as f64 / likes as f64 > config.repost_like_ratio\n            }\n            _ => false,\n        };\n        let open_link = match (median, open_link(i)) {\n            (Some(m), Some(p)) => p / m > config.open_link_ratio,\n            _ => false,\n        };"
+    },
+    {
+      "path": "vm-ranker/scoring/negativity_demotion.rs",
+      "startLine": 70,
+      "endLine": 77,
+      "highlightLines": [
+        77
+      ],
+      "language": "rust",
+      "code": "        let condition = match (repost_like, open_link) {\n            (true, true) => \"both\",\n            _ if config.require_both => continue,\n            (true, false) => \"repost_like\",\n            (false, true) => \"open_link\",\n            (false, false) => continue,\n        };\n        scores[i] = Some(score * config.multiplier);"
+    },
+    {
+      "path": "vm-ranker/params.rs",
+      "startLine": 399,
+      "endLine": 410,
+      "highlightLines": [
+        403,
+        409
+      ],
+      "language": "rust",
+      "code": "param!(\n    NegativityDemotionEnabled,\n    bool,\n    \"rust_home_mixer_vm_ranker_negativity_demotion_enabled\",\n    false\n);\nparam!(\n    NegativityDemotionMultiplier,\n    f64,\n    \"rust_home_mixer_vm_ranker_negativity_demotion_multiplier\",\n    0.3\n);"
+    }
+  ],
+  "verified": true,
+  "order": 12
+}

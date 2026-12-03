@@ -1,0 +1,54 @@
+{
+  "slug": "cold-start-reader-language",
+  "title": "The new author boost now checks the reader's language",
+  "dek": "The slot that lifts one fresh post from a smaller account now only picks posts in a language the reader understands.",
+  "publishedAt": "2026-12-03",
+  "topics": [
+    "scoring",
+    "discovery"
+  ],
+  "commitSha": "f8902ae",
+  "commitDate": "2026-12-03",
+  "whatChanged": "Commit f8902ae changes home-mixer/scorers/author_cold_start.rs. This step lifts one post into a slot around position 16 of a home timeline request. In the public defaults in home-mixer/params/param.rs the post must be an original post (not a reply or repost) at most 2 hours old, from an account with at most 50,000 followers and under 200 home views. The commit adds one more check: the post's language must be one the reader understands, fetched by a new query hydrator, understood_languages_query_hydrator.rs. Posts with no language code still pass, and if the reader has no text language on record the check is skipped. The boost switch is on by default in the public repo, and live settings can differ.",
+  "meaningForCreators": "If you are a smaller account, this slot now only shows your new post to readers who understand its language. Mixed language posts or posts tagged with a language your audience does not read may lose this lift. Reading it as a move to spend the slot on readers who can understand the post is a reading of the code, not something X has stated.",
+  "action": "Do this: write each post mainly in one language your audience reads, so it is tagged in that language and stays eligible for the new author slot.",
+  "snippets": [
+    {
+      "path": "home-mixer/scorers/author_cold_start.rs",
+      "startLine": 351,
+      "endLine": 363,
+      "highlightLines": [
+        359,
+        360,
+        361,
+        362
+      ],
+      "language": "rust",
+      "code": "        .filter(|(i, c)| {\n            cold_start_base_eligible(c, params.follower_cap)\n                && cold_start_corpus_eligible(arm, corpus[*i])\n                && duration_since_creation_opt(c.tweet_id)\n                    .is_some_and(|age| age <= params.max_post_age)\n                && positions[*i] < max_cold_start_slot\n                && c.view_count_on_home\n                    .is_some_and(|imp| imp < params.impression_threshold)\n                && params\n                    .viewer_languages\n                    .as_ref()\n                    .is_none_or(|viewer| readable_by_viewer(viewer, c))\n        })"
+    },
+    {
+      "path": "home-mixer/scorers/author_cold_start.rs",
+      "startLine": 122,
+      "endLine": 130,
+      "highlightLines": [
+        123,
+        129
+      ],
+      "language": "rust",
+      "code": "fn readable_by_viewer(viewer_languages: &HashSet<String>, candidate: &PostCandidate) -> bool {\n    candidate.language_code.as_ref().is_none_or(|language| {\n        let lowercase = language.to_ascii_lowercase();\n        let normalized = TWEET_LANGUAGE_ALIASES\n            .iter()\n            .find(|(alias, _)| *alias == lowercase)\n            .map_or(language.as_str(), |(_, tweet_language)| tweet_language);\n        viewer_languages.contains(normalized)\n    })"
+    },
+    {
+      "path": "home-mixer/params/param.rs",
+      "startLine": 786,
+      "endLine": 791,
+      "highlightLines": [
+        789,
+        790
+      ],
+      "language": "rust",
+      "code": "param!(\n    EnableViewerColdStart,\n    bool,\n    \"rust_home_mixer_enable_viewer_cold_start_boost\",\n    true\n);"
+    }
+  ],
+  "verified": true,
+  "order": 13
+}
