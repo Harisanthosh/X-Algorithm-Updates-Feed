@@ -19,6 +19,7 @@
       "code": "// 2. For an account to count in the algorithms recommendation system,\n// it must take place on a post served in Home Timeline. Directly\n// navigating to a post (i.e., coordinating via groupchat) has no\n// ranking impact. And users cannot manufacture a post to show up in\n// their Timeline in any consistently reproducible way."
     }
   ],
+  "needsReview": true,
   "verified": true,
   "order": 8
 }
