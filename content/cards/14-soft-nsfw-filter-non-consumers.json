@@ -1,0 +1,52 @@
+{
+  "slug": "soft-nsfw-filter-non-consumers",
+  "title": "A new filter can hide soft NSFW posts from readers who do not follow you",
+  "dek": "Readers not labelled as NSFW consumers would stop seeing soft NSFW posts from accounts they do not follow. Off by default.",
+  "publishedAt": "2026-12-04",
+  "topics": [
+    "filters",
+    "safety",
+    "discovery"
+  ],
+  "commitSha": "e7afa63",
+  "commitDate": "2026-12-04",
+  "whatChanged": "Commit e7afa63 adds NonNsfwConsumerSoftNsfwFilter in home-mixer/filters/non_nsfw_consumer_soft_nsfw_filter.rs and registers it in the For You candidate pipeline. When it runs, it removes posts that carry a SOFT_NSFW safety label and come from accounts the reader does not follow. It runs only for For You requests that are not topic requests, and only for readers who are not labelled SOME_CONSUMER or HEAVY_CONSUMER of NSFW content, so readers with no label at all are included. A new query hydrator reads that label from a user history labels store. The switch rust_home_mixer_enable_non_nsfw_consumer_soft_nsfw_filter defaults to false, and no rule in the public repo turns it on. These are defaults in the public repo and live settings can differ.",
+  "meaningForCreators": "If X turns this on, posts with a soft NSFW label would no longer reach most readers who do not already follow you through For You. Your followers would still see them, because in network posts are kept. A reader is spared the filter only if X has labelled them as someone who consumes NSFW content. This is a reading of the code, not something X has stated, and it does nothing while the switch stays off.",
+  "action": "Do this: if you want reach beyond your followers, keep borderline or suggestive media out of the posts you rely on for discovery.",
+  "snippets": [
+    {
+      "path": "home-mixer/filters/non_nsfw_consumer_soft_nsfw_filter.rs",
+      "startLine": 9,
+      "endLine": 21,
+      "highlightLines": [
+        10,
+        11,
+        19
+      ],
+      "language": "rust",
+      "code": "pub(crate) fn non_nsfw_consumer_soft_nsfw_filter_requested(query: &ScoredPostsQuery) -> bool {\n    query.params.get(EnableNonNsfwConsumerSoftNsfwFilter)\n        && query.request_type == RequestType::ForYou\n        && !query.is_topic_request()\n}\n\npub(crate) fn non_nsfw_consumer_soft_nsfw_filter_enabled(query: &ScoredPostsQuery) -> bool {\n    non_nsfw_consumer_soft_nsfw_filter_requested(query)\n        && !matches!(\n            query.viewer_nsfw_consumption,\n            Some(NsfwConsumptionLevel::SOME_CONSUMER | NsfwConsumptionLevel::HEAVY_CONSUMER)\n        )\n}"
+    },
+    {
+      "path": "home-mixer/filters/non_nsfw_consumer_soft_nsfw_filter.rs",
+      "startLine": 33,
+      "endLine": 35,
+      "highlightLines": [
+        34
+      ],
+      "language": "rust",
+      "code": "        FilterResult::partition(candidates, |c| {\n            !(c.in_network == Some(false) && c.soft_nsfw == Some(true))\n        })"
+    },
+    {
+      "path": "home-mixer/params/param.rs",
+      "startLine": 1102,
+      "endLine": 1107,
+      "highlightLines": [
+        1106
+      ],
+      "language": "rust",
+      "code": "param!(\n    EnableNonNsfwConsumerSoftNsfwFilter,\n    bool,\n    \"rust_home_mixer_enable_non_nsfw_consumer_soft_nsfw_filter\",\n    false\n);"
+    }
+  ],
+  "verified": true,
+  "order": 14
+}
