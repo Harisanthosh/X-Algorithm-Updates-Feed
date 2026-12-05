@@ -27,6 +27,7 @@
       "code": "param!(\n    BlockAuthorWeight,\n    f64,\n    \"rust_home_mixer_block_author_weight\",\n    -31.2\n);\nparam!(\n    MuteAuthorWeight,\n    f64,\n    \"rust_home_mixer_mute_author_weight\",\n    -58.8\n);\nparam!(ReportWeight, f64, \"rust_home_mixer_report_weight\", -234.0);"
     }
   ],
+  "needsReview": true,
   "verified": true,
   "order": 7
 }

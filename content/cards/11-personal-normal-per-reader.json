@@ -48,6 +48,7 @@
       "code": "    rust_home_mixer_vm_ranker_user_debias_enabled:\n      type: boolean\n      default: false\n    rust_home_mixer_vm_ranker_user_debias_alpha:\n      type: double\n      default: 0.0\n    rust_home_mixer_vm_ranker_user_debias_clip_logit:\n      type: double\n      default: 2.0\n  rules:\n    - description: \"debias arm\"\n      query: \"[country eq DE]\"\n      values:\n        rust_home_mixer_vm_ranker_user_debias_enabled: true\n        rust_home_mixer_vm_ranker_user_debias_alpha: 1.0"
     }
   ],
+  "needsReview": true,
   "verified": true,
   "order": 11
 }
