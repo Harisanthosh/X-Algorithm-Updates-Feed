@@ -1,0 +1,52 @@
+{
+  "slug": "per-reader-debias-on-by-default",
+  "title": "The per-reader adjustment is now on in X's public defaults",
+  "dek": "A ranking switch that rescales likes, replies and shares for each reader's habits is now true in the public defaults.",
+  "publishedAt": "2026-12-05",
+  "topics": [
+    "scoring",
+    "discovery"
+  ],
+  "commitSha": "e19d150",
+  "commitDate": "2026-12-05",
+  "whatChanged": "Commit e19d150 adds a header to vm-ranker/params.rs saying its defaults are mirrored from X's feature switch config (last sync 2026-12-04), and the README now lists that file among those set to primary production values. In it, UserDebiasEnabled flips from false to true, alpha goes from 0.0 to 1.0, the clip drops from 2.0 to 1.0, and the adjustment is limited to eight predictions: like, reply, repost, quote, click, share, copy link share and DM share. The recenter step in vm-ranker/scoring/debias.rs stops early when the switch is off, and also skips a request when the model is missing, its artifact is older than a day, or the reader has no recent activity sequence. These are defaults in the public repo and live settings can differ.",
+  "meaningForCreators": "Card 11 described this adjustment as off by default with one test arm. In the public defaults it now applies to every reader where the model is loaded. A like or share from someone who reacts to almost everything may count for less in that reader's predicted score, and the same action from a rare reactor may count for more. The lower clip limits how far any one reader can move a prediction. That is a reading of the code, not something X has stated. Dwell time, video watch time and negative signals are outside the list, so they are left as they were.",
+  "action": "Do this: check which posts earn shares or replies from followers who rarely engage, and make more of those.",
+  "snippets": [
+    {
+      "path": "vm-ranker/params.rs",
+      "startLine": 363,
+      "endLine": 374,
+      "highlightLines": [
+        367,
+        373
+      ],
+      "language": "rust",
+      "code": "param!(\n    UserDebiasEnabled,\n    bool,\n    \"rust_home_mixer_vm_ranker_user_debias_enabled\",\n    true\n);\nparam!(\n    UserDebiasAlpha,\n    f64,\n    \"rust_home_mixer_vm_ranker_user_debias_alpha\",\n    1.0\n);"
+    },
+    {
+      "path": "vm-ranker/params.rs",
+      "startLine": 375,
+      "endLine": 386,
+      "highlightLines": [
+        379,
+        385
+      ],
+      "language": "rust",
+      "code": "param!(\n    UserDebiasClipLogit,\n    f64,\n    \"rust_home_mixer_vm_ranker_user_debias_clip_logit\",\n    1.0\n);\nparam!(\n    UserDebiasHeads,\n    String,\n    \"rust_home_mixer_vm_ranker_user_debias_heads\",\n    \"fav,reply,retweet,quote,click,share,share_copylink,share_dm\"\n);"
+    },
+    {
+      "path": "vm-ranker/scoring/debias.rs",
+      "startLine": 125,
+      "endLine": 133,
+      "highlightLines": [
+        131,
+        132
+      ],
+      "language": "rust",
+      "code": "pub fn recenter(\n    req: &RankRequest,\n    params: &Params,\n    model: Option<&UserDebiasModel>,\n    inputs: &[CandidateScoringInputs],\n) -> Option<Vec<CandidateScoringInputs>> {\n    if !params.get(UserDebiasEnabled) {\n        return None;\n    }"
+    }
+  ],
+  "verified": true,
+  "order": 15
+}
