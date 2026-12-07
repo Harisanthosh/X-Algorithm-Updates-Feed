@@ -19,6 +19,7 @@
       "code": "param!(\n    BidirectionalFollowReplyWeightBoost,\n    f64,\n    \"rust_home_mixer_bidirectional_follow_reply_weight_boost\",\n    15.0\n);"
     }
   ],
+  "needsReview": true,
   "verified": true,
   "order": 5
 }

@@ -19,6 +19,7 @@
       "code": "pub const MAX_POST_AGE: u64 = 48 * 60 * 60;"
     }
   ],
+  "needsReview": true,
   "verified": true,
   "order": 1
 }

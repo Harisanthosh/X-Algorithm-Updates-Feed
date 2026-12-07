@@ -35,6 +35,7 @@
       "code": "pub fn diversity_multiplier(decay_factor: f64, floor: f64, exponent: f64) -> f64 {\n    (1.0 - floor) * decay_factor.powf(exponent) + floor\n}"
     }
   ],
+  "needsReview": true,
   "verified": false,
   "todos": [
     "Confirm which exponent is passed to diversity_multiplier for each post position before adding per-position percentages.",

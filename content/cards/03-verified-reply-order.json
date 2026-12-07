@@ -19,6 +19,7 @@
       "code": "const PLACEMENT_FEATURES: [&str; 6] = [\n    \"section\",\n    \"grox_score\",\n    \"author_verified\",\n    \"fav_by_root_author\",\n    \"focal_author_reply\",\n    \"self_reply\",\n];"
     }
   ],
+  "needsReview": true,
   "verified": true,
   "order": 3
 }
