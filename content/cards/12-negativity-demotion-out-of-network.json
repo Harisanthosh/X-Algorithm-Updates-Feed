@@ -47,6 +47,7 @@
       "code": "param!(\n    NegativityDemotionEnabled,\n    bool,\n    \"rust_home_mixer_vm_ranker_negativity_demotion_enabled\",\n    false\n);\nparam!(\n    NegativityDemotionMultiplier,\n    f64,\n    \"rust_home_mixer_vm_ranker_negativity_demotion_multiplier\",\n    0.3\n);"
     }
   ],
+  "needsReview": true,
   "verified": true,
   "order": 12
 }

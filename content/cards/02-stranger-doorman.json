@@ -27,6 +27,7 @@
       "code": "            &NSFW_AVATAR_IMAGE_USER_LABEL_DROP_UNSPECIFIED,\n            &NSFW_BANNER_IMAGE_USER_LABEL_DROP_UNSPECIFIED,"
     }
   ],
+  "needsReview": true,
   "verified": true,
   "order": 2
 }
