@@ -45,6 +45,7 @@
       "code": "        FilterResult::partition(candidates, |c| {\n            !(c.in_network == Some(false) && c.soft_nsfw == Some(true))\n        })"
     }
   ],
+  "needsReview": true,
   "verified": true,
   "order": 16
 }

@@ -1,0 +1,47 @@
+{
+  "slug": "soft-nsfw-filter-off-by-default-again",
+  "title": "The soft NSFW filter for non followers is off by default again",
+  "dek": "One day after it was switched on, the public default for this For You filter went back to false.",
+  "publishedAt": "2026-12-09",
+  "topics": [
+    "filters",
+    "safety",
+    "discovery"
+  ],
+  "commitSha": "b69f594",
+  "commitDate": "2026-12-09",
+  "whatChanged": "Commit b69f594 changes the default of rust_home_mixer_enable_non_nsfw_consumer_soft_nsfw_filter in home-mixer/params/param.rs from true back to false. Commit c0101e4 had set it to true the day before. The filter, NonNsfwConsumerSoftNsfwFilter, is still registered in the Phoenix candidate pipeline, and its code is unchanged: when the switch is on, it removes posts with a SOFT_NSFW label from accounts the reader does not follow, for For You requests that are not topic requests, for readers not labelled SOME_CONSUMER or HEAVY_CONSUMER. No rule in the public repo turns the switch on. These are defaults in the public repo and live settings can differ.",
+  "meaningForCreators": "With the default at false, this filter does nothing unless X turns the switch on somewhere outside the public config. So the earlier card about it being on by default no longer matches the public code. The filter is still wired in and could be switched back on at any time. This is a reading of the code, not something X has stated.",
+  "action": "Do this: keep treating borderline media as a risk for reach to new readers, since this filter can come back with one config change.",
+  "snippets": [
+    {
+      "path": "home-mixer/params/param.rs",
+      "startLine": 1114,
+      "endLine": 1119,
+      "highlightLines": [
+        1118
+      ],
+      "language": "rust",
+      "code": "param!(\n    EnableNonNsfwConsumerSoftNsfwFilter,\n    bool,\n    \"rust_home_mixer_enable_non_nsfw_consumer_soft_nsfw_filter\",\n    false\n);"
+    },
+    {
+      "path": "home-mixer/filters/non_nsfw_consumer_soft_nsfw_filter.rs",
+      "startLine": 9,
+      "endLine": 13,
+      "highlightLines": [
+        10
+      ],
+      "language": "rust",
+      "code": "pub(crate) fn non_nsfw_consumer_soft_nsfw_filter_requested(query: &ScoredPostsQuery) -> bool {\n    query.params.get(EnableNonNsfwConsumerSoftNsfwFilter)\n        && query.request_type == RequestType::ForYou\n        && !query.is_topic_request()\n}"
+    },
+    {
+      "path": "home-mixer/candidate_pipeline/phoenix_candidate_pipeline.rs",
+      "startLine": 480,
+      "endLine": 480,
+      "language": "rust",
+      "code": "            Box::new(NonNsfwConsumerSoftNsfwFilter),"
+    }
+  ],
+  "verified": true,
+  "order": 17
+}
