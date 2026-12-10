@@ -1,0 +1,52 @@
+{
+  "slug": "duplicate-content-dedup-on-by-default",
+  "title": "X now keeps only one copy of the same post or media per feed",
+  "dek": "Two ranker switches that remove repeated posts, quotes and media from one feed request are now on by default.",
+  "publishedAt": "2026-12-10",
+  "topics": [
+    "scoring",
+    "filters"
+  ],
+  "commitSha": "26cc435",
+  "commitDate": "2026-12-10",
+  "whatChanged": "Commit 26cc435 flips two defaults from false to true: rust_home_mixer_vm_ranker_content_dedup_enabled in vm-ranker/params.rs and rust_home_mixer_vm_ranker_send_content_dedup_inputs in home-mixer/params/param.rs. The second makes home mixer send each candidate's quoted post id, media ids, media MD5 hashes and media source post ids to the ranker. The first runs vm-ranker/scoring/content_dedup.rs. It walks candidates from highest score down, and when one shares an original post, quoted post, media item or identical media file with a higher scored candidate, its score is cleared. These are defaults in the public repo and live settings can differ.",
+  "meaningForCreators": "If your post reuses a video or image that is already in a reader's candidate list, or quotes a post that is also there, only the higher scored of the two keeps its place in that feed. The MD5 check means a reupload of the exact same file counts as a match. Original media and quotes that add something are less likely to collide. That is a reading of the code, not something X has stated.",
+  "action": "Do this: post your own media instead of reuploading viral clips, and expect a quote of a big post to compete with the original for the same slot.",
+  "snippets": [
+    {
+      "path": "vm-ranker/params.rs",
+      "startLine": 351,
+      "endLine": 356,
+      "highlightLines": [
+        355
+      ],
+      "language": "rust",
+      "code": "param!(\n    ContentDedupEnabled,\n    bool,\n    \"rust_home_mixer_vm_ranker_content_dedup_enabled\",\n    true\n);"
+    },
+    {
+      "path": "home-mixer/params/param.rs",
+      "startLine": 736,
+      "endLine": 741,
+      "highlightLines": [
+        740
+      ],
+      "language": "rust",
+      "code": "param!(\n    VMRankerSendContentDedupInputs,\n    bool,\n    \"rust_home_mixer_vm_ranker_send_content_dedup_inputs\",\n    true\n);"
+    },
+    {
+      "path": "vm-ranker/scoring/content_dedup.rs",
+      "startLine": 68,
+      "endLine": 82,
+      "highlightLines": [
+        68,
+        69,
+        73,
+        77
+      ],
+      "language": "rust",
+      "code": "        let post_hit = (orig_post_id != 0 && seen_posts.contains(&orig_post_id))\n            || (quoted_post_id != 0 && seen_posts.contains(&quoted_post_id))\n            || source_post_ids\n                .iter()\n                .any(|&id| id != 0 && seen_posts.contains(&id));\n        let media_hit = !post_hit\n            && media_ids\n                .iter()\n                .any(|&id| id != 0 && seen_media.contains(&id));\n        let md5_hit = !post_hit\n            && !media_hit\n            && use_md5\n            && md5s\n                .iter()\n                .any(|hash| !hash.is_empty() && seen_md5s.contains(hash));"
+    }
+  ],
+  "verified": true,
+  "order": 18
+}
