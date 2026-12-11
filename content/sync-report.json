@@ -1,24 +1,30 @@
 {
-  "checkedAt": "2026-12-07T19:34:46.834Z",
+  "checkedAt": "2026-12-11T23:32:24.625Z",
   "status": "needs-review",
   "changed": true,
   "upstream": {
     "repo": "xai-org/x-algorithm",
     "defaultBranch": "main",
-    "latestSha": "e19d150d054046b0df526ebd21ac50d818167626",
-    "latestCommitDate": "2026-12-05T18:50:19Z"
+    "latestSha": "0045f531483f4797cfba9f326aa1faec5931761d",
+    "latestCommitDate": "2026-12-11T01:55:30Z"
   },
   "pins": [
     {
       "commitSha": "134239e",
       "resolvedSha": "134239ebb5283c0bc824e76800ceb1e2a0a092ec",
-      "changedFiles": 218,
-      "truncated": false
+      "changedFiles": 300,
+      "truncated": true
     },
     {
       "commitSha": "52d4598",
       "resolvedSha": "52d45989090e63992ba04e4f6cfccd73bf8cc05c",
-      "changedFiles": 282,
+      "changedFiles": 300,
+      "truncated": true
+    },
+    {
+      "commitSha": "c0101e4",
+      "resolvedSha": "c0101e4d732a6dd950a7eddcb428405a01565365",
+      "changedFiles": 220,
       "truncated": false
     },
     {
@@ -30,16 +36,23 @@
     {
       "commitSha": "f8902ae",
       "resolvedSha": "f8902ae4badffed982cf2fabc7fbbf27123c8a96",
-      "changedFiles": 136,
-      "truncated": false
+      "changedFiles": 300,
+      "truncated": true
     }
   ],
   "trackedChanges": [
     {
+      "filename": "home-mixer/filters/non_nsfw_consumer_soft_nsfw_filter.rs",
+      "status": "added",
+      "additions": 94,
+      "deletions": 0,
+      "tracked": true
+    },
+    {
       "filename": "home-mixer/params/param.rs",
       "status": "modified",
-      "additions": 47,
-      "deletions": 5,
+      "additions": 94,
+      "deletions": 10,
       "tracked": true
     },
     {
@@ -73,43 +86,15 @@
     {
       "filename": "visibility-filtering/rules/levels.rs",
       "status": "modified",
-      "additions": 1,
+      "additions": 0,
       "deletions": 0,
       "tracked": true
     },
     {
       "filename": "vm-ranker/params.rs",
       "status": "modified",
-      "additions": 26,
-      "deletions": 20,
-      "tracked": true
-    },
-    {
-      "filename": "vm-ranker/scoring/mod.rs",
-      "status": "modified",
-      "additions": 46,
-      "deletions": 8,
-      "tracked": true
-    },
-    {
-      "filename": "vm-ranker/scoring/negativity_demotion.rs",
-      "status": "added",
       "additions": 0,
       "deletions": 0,
-      "tracked": true
-    },
-    {
-      "filename": "xai-value-model/scoring.rs",
-      "status": "modified",
-      "additions": 23,
-      "deletions": 15,
-      "tracked": true
-    },
-    {
-      "filename": "xai-value-model/weights.rs",
-      "status": "modified",
-      "additions": 0,
-      "deletions": 1,
       "tracked": true
     }
   ],
@@ -185,6 +170,13 @@
       "tracked": false
     },
     {
+      "filename": "abuse-enforcement-service/service-lib/src/backfill.rs",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "tracked": false
+    },
+    {
       "filename": "abuse-enforcement-service/service-lib/src/concurrent_decisions_path_tests.rs",
       "status": "added",
       "additions": 374,
@@ -194,8 +186,8 @@
     {
       "filename": "abuse-enforcement-service/service-lib/src/config.rs",
       "status": "modified",
-      "additions": 7,
-      "deletions": 0,
+      "additions": 36,
+      "deletions": 2,
       "tracked": false
     },
     {
@@ -236,22 +228,22 @@
     {
       "filename": "abuse-enforcement-service/service-lib/src/lib.rs",
       "status": "modified",
-      "additions": 43,
-      "deletions": 7,
+      "additions": 156,
+      "deletions": 47,
       "tracked": false
     },
     {
       "filename": "abuse-enforcement-service/service-lib/src/metrics.rs",
       "status": "modified",
-      "additions": 1,
+      "additions": 11,
       "deletions": 1,
       "tracked": false
     },
     {
       "filename": "abuse-enforcement-service/service-lib/src/replay_tests.rs",
       "status": "modified",
-      "additions": 21,
-      "deletions": 0,
+      "additions": 23,
+      "deletions": 5,
       "tracked": false
     },
     {
@@ -264,7 +256,7 @@
     {
       "filename": "abuse-enforcement-service/service-lib/src/safety_audit_tests.rs",
       "status": "modified",
-      "additions": 203,
+      "additions": 200,
       "deletions": 0,
       "tracked": false
     },
@@ -285,8 +277,8 @@
     {
       "filename": "abuse-enforcement-service/service-lib/src/strato.rs",
       "status": "modified",
-      "additions": 11,
-      "deletions": 1,
+      "additions": 794,
+      "deletions": 11,
       "tracked": false
     },
     {
@@ -297,10 +289,31 @@
       "tracked": false
     },
     {
-      "filename": "grox/config/config.py",
+      "filename": "botmaker-rules/scarecrow/bot/BBQDuplicateTextProd.bot",
       "status": "modified",
       "additions": 1,
+      "deletions": 1,
+      "tracked": false
+    },
+    {
+      "filename": "botmaker-rules/scarecrow/bot/BBQDuplicateTextRepliesProd.bot",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "tracked": false
+    },
+    {
+      "filename": "grox/config/config.py",
+      "status": "modified",
+      "additions": 3,
       "deletions": 0,
+      "tracked": false
+    },
+    {
+      "filename": "grox/core/clients/nightowl_client.py",
+      "status": "modified",
+      "additions": 19,
+      "deletions": 11,
       "tracked": false
     },
     {
@@ -313,8 +326,8 @@
     {
       "filename": "grox/core/data_loaders/data_types.py",
       "status": "modified",
-      "additions": 4,
-      "deletions": 3,
+      "additions": 47,
+      "deletions": 0,
       "tracked": false
     },
     {
@@ -334,14 +347,21 @@
     {
       "filename": "grox/core/data_loaders/media_loader.py",
       "status": "modified",
-      "additions": 45,
-      "deletions": 10,
+      "additions": 98,
+      "deletions": 30,
       "tracked": false
     },
     {
       "filename": "grox/core/data_loaders/media_processor.py",
       "status": "modified",
       "additions": 1,
+      "deletions": 0,
+      "tracked": false
+    },
+    {
+      "filename": "grox/core/data_loaders/post_mapper.py",
+      "status": "modified",
+      "additions": 19,
       "deletions": 0,
       "tracked": false
     },
@@ -363,6 +383,13 @@
       "filename": "grox/core/loading.py",
       "status": "modified",
       "additions": 2,
+      "deletions": 0,
+      "tracked": false
+    },
+    {
+      "filename": "grox/core/plans/plan.py",
+      "status": "modified",
+      "additions": 9,
       "deletions": 0,
       "tracked": false
     },
@@ -458,6 +485,48 @@
       "tracked": false
     },
     {
+      "filename": "grox/libs/video_tools/video_frames.py",
+      "status": "modified",
+      "additions": 17,
+      "deletions": 2,
+      "tracked": false
+    },
+    {
+      "filename": "grox/libs/wily_cli/wily_client.py",
+      "status": "modified",
+      "additions": 10,
+      "deletions": 4,
+      "tracked": false
+    },
+    {
+      "filename": "home-mixer/ads/least_movement_blender.rs",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 6,
+      "tracked": false
+    },
+    {
+      "filename": "home-mixer/ads/multi_risk_blender.rs",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 5,
+      "tracked": false
+    },
+    {
+      "filename": "home-mixer/ads/slot_spread_blender.rs",
+      "status": "modified",
+      "additions": 20,
+      "deletions": 6,
+      "tracked": false
+    },
+    {
+      "filename": "home-mixer/ads/user_load.rs",
+      "status": "modified",
+      "additions": 66,
+      "deletions": 7,
+      "tracked": false
+    },
+    {
       "filename": "home-mixer/candidate_hydrators/ancestor_video_hydrator.rs",
       "status": "modified",
       "additions": 20,
@@ -474,8 +543,8 @@
     {
       "filename": "home-mixer/candidate_hydrators/engagement_counts_hydrator.rs",
       "status": "modified",
-      "additions": 84,
-      "deletions": 5,
+      "additions": 2,
+      "deletions": 2,
       "tracked": false
     },
     {
@@ -507,6 +576,13 @@
       "tracked": false
     },
     {
+      "filename": "home-mixer/candidate_hydrators/post_engagers_hydrator.rs",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 1,
+      "tracked": false
+    },
+    {
       "filename": "home-mixer/candidate_hydrators/quote_hydrator.rs",
       "status": "modified",
       "additions": 13,
@@ -517,8 +593,8 @@
       "filename": "home-mixer/candidate_hydrators/soft_nsfw_label_hydrator.rs",
       "status": "renamed",
       "previousFilename": "home-mixer/candidate_hydrators/new_user_soft_nsfw_label_hydrator.rs",
-      "additions": 7,
-      "deletions": 5,
+      "additions": 116,
+      "deletions": 37,
       "tracked": false
     },
     {
@@ -531,8 +607,15 @@
     {
       "filename": "home-mixer/candidate_pipeline/for_you_candidate_pipeline.rs",
       "status": "modified",
-      "additions": 5,
-      "deletions": 2,
+      "additions": 25,
+      "deletions": 3,
+      "tracked": false
+    },
+    {
+      "filename": "home-mixer/candidate_pipeline/mod.rs",
+      "status": "modified",
+      "additions": 29,
+      "deletions": 0,
       "tracked": false
     },
     {
@@ -545,15 +628,15 @@
     {
       "filename": "home-mixer/candidate_pipeline/performance_tests.rs",
       "status": "modified",
-      "additions": 4,
-      "deletions": 1,
+      "additions": 6,
+      "deletions": 0,
       "tracked": false
     },
     {
       "filename": "home-mixer/candidate_pipeline/phoenix_candidate_pipeline.rs",
       "status": "modified",
-      "additions": 29,
-      "deletions": 2,
+      "additions": 34,
+      "deletions": 18,
       "tracked": false
     },
     {
@@ -566,15 +649,22 @@
     {
       "filename": "home-mixer/clients/author_engagement_counts_client.rs",
       "status": "added",
-      "additions": 220,
+      "additions": 222,
       "deletions": 0,
       "tracked": false
     },
     {
       "filename": "home-mixer/clients/author_engagement_counts_client.rs",
       "status": "modified",
-      "additions": 121,
-      "deletions": 27,
+      "additions": 3,
+      "deletions": 1,
+      "tracked": false
+    },
+    {
+      "filename": "home-mixer/clients/engagement_counts_client.rs",
+      "status": "modified",
+      "additions": 13,
+      "deletions": 4,
       "tracked": false
     },
     {
@@ -588,6 +678,13 @@
       "filename": "home-mixer/clients/sid_retrieval_client.rs",
       "status": "modified",
       "additions": 1,
+      "deletions": 1,
+      "tracked": false
+    },
+    {
+      "filename": "home-mixer/clients/simclusters_ann_cache_client.rs",
+      "status": "modified",
+      "additions": 3,
       "deletions": 1,
       "tracked": false
     },
@@ -627,11 +724,18 @@
       "tracked": false
     },
     {
+      "filename": "home-mixer/filters/new_user_soft_nsfw_filter.rs",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 0,
+      "tracked": false
+    },
+    {
       "filename": "home-mixer/filters/non_nsfw_consumer_soft_nsfw_filter.rs",
       "status": "added",
       "additions": 94,
       "deletions": 0,
-      "tracked": false
+      "tracked": true
     },
     {
       "filename": "home-mixer/filters/organic_same_author_ad_filter.rs",
@@ -664,29 +768,29 @@
     {
       "filename": "home-mixer/models/candidate.rs",
       "status": "modified",
-      "additions": 77,
+      "additions": 2,
       "deletions": 0,
       "tracked": false
     },
     {
       "filename": "home-mixer/models/query.rs",
       "status": "modified",
-      "additions": 4,
+      "additions": 13,
       "deletions": 0,
       "tracked": false
     },
     {
       "filename": "home-mixer/params/param.rs",
       "status": "modified",
-      "additions": 47,
-      "deletions": 5,
+      "additions": 94,
+      "deletions": 10,
       "tracked": true
     },
     {
       "filename": "home-mixer/query_hydrators/cached_posts_query_hydrator.rs",
       "status": "modified",
-      "additions": 12,
-      "deletions": 2,
+      "additions": 92,
+      "deletions": 33,
       "tracked": false
     },
     {
@@ -706,15 +810,15 @@
     {
       "filename": "home-mixer/query_hydrators/mod.rs",
       "status": "modified",
-      "additions": 2,
+      "additions": 4,
       "deletions": 0,
       "tracked": false
     },
     {
       "filename": "home-mixer/query_hydrators/recent_views_query_hydrator.rs",
       "status": "modified",
-      "additions": 1,
-      "deletions": 2,
+      "additions": 2,
+      "deletions": 3,
       "tracked": false
     },
     {
@@ -729,6 +833,13 @@
       "status": "modified",
       "additions": 1,
       "deletions": 3,
+      "tracked": false
+    },
+    {
+      "filename": "home-mixer/query_hydrators/served_history_query_hydrator.rs",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
       "tracked": false
     },
     {
@@ -755,22 +866,43 @@
     {
       "filename": "home-mixer/query_hydrators/video_carousel_backoff_query_hydrator.rs",
       "status": "added",
-      "additions": 82,
+      "additions": 79,
+      "deletions": 0,
+      "tracked": false
+    },
+    {
+      "filename": "home-mixer/query_hydrators/video_carousel_backoff_query_hydrator.rs",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 4,
+      "tracked": false
+    },
+    {
+      "filename": "home-mixer/query_hydrators/video_carousel_backoff_schedule_query_hydrator.rs",
+      "status": "added",
+      "additions": 76,
       "deletions": 0,
       "tracked": false
     },
     {
       "filename": "home-mixer/query_hydrators/video_carousel_see_less_often_query_hydrator.rs",
       "status": "added",
-      "additions": 83,
+      "additions": 84,
       "deletions": 0,
       "tracked": false
     },
     {
       "filename": "home-mixer/query_hydrators/video_carousel_see_less_often_query_hydrator.rs",
       "status": "modified",
-      "additions": 1,
-      "deletions": 1,
+      "additions": 3,
+      "deletions": 2,
+      "tracked": false
+    },
+    {
+      "filename": "home-mixer/query_hydrators/video_carousel_tapper_query_hydrator.rs",
+      "status": "added",
+      "additions": 68,
+      "deletions": 0,
       "tracked": false
     },
     {
@@ -790,15 +922,15 @@
     {
       "filename": "home-mixer/scorers/page_decode_rerank_scorer.rs",
       "status": "modified",
-      "additions": 2,
+      "additions": 1,
       "deletions": 0,
       "tracked": false
     },
     {
       "filename": "home-mixer/scorers/phoenix_scorer.rs",
       "status": "modified",
-      "additions": 24,
-      "deletions": 3,
+      "additions": 36,
+      "deletions": 4,
       "tracked": false
     },
     {
@@ -825,15 +957,15 @@
     {
       "filename": "home-mixer/scorers/vm_ranker_request.rs",
       "status": "modified",
-      "additions": 1,
-      "deletions": 1,
+      "additions": 2,
+      "deletions": 2,
       "tracked": false
     },
     {
       "filename": "home-mixer/scorers/vm_ranker.rs",
       "status": "modified",
-      "additions": 134,
-      "deletions": 11,
+      "additions": 104,
+      "deletions": 9,
       "tracked": false
     },
     {
@@ -846,29 +978,36 @@
     {
       "filename": "home-mixer/server.rs",
       "status": "modified",
-      "additions": 13,
-      "deletions": 1,
+      "additions": 9,
+      "deletions": 6,
       "tracked": false
     },
     {
       "filename": "home-mixer/side_effects/phoenix_experiments_side_effect.rs",
       "status": "modified",
-      "additions": 10,
-      "deletions": 8,
+      "additions": 12,
+      "deletions": 10,
       "tracked": false
     },
     {
       "filename": "home-mixer/side_effects/phoenix_request_cache_side_effect.rs",
       "status": "modified",
-      "additions": 260,
-      "deletions": 6,
+      "additions": 1,
+      "deletions": 1,
       "tracked": false
     },
     {
       "filename": "home-mixer/side_effects/redis_post_candidate_cache_side_effect.rs",
       "status": "modified",
-      "additions": 41,
-      "deletions": 12,
+      "additions": 73,
+      "deletions": 5,
+      "tracked": false
+    },
+    {
+      "filename": "home-mixer/side_effects/teacher_score_side_effect.rs",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 2,
       "tracked": false
     },
     {
@@ -886,10 +1025,38 @@
       "tracked": false
     },
     {
+      "filename": "home-mixer/util/mod.rs",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 0,
+      "tracked": false
+    },
+    {
       "filename": "home-mixer/util/phoenix_request.rs",
       "status": "modified",
       "additions": 131,
       "deletions": 10,
+      "tracked": false
+    },
+    {
+      "filename": "home-mixer/util/popular_authors.rs",
+      "status": "modified",
+      "additions": 3,
+      "deletions": 1,
+      "tracked": false
+    },
+    {
+      "filename": "home-mixer/util/popular_posts.rs",
+      "status": "modified",
+      "additions": 3,
+      "deletions": 1,
+      "tracked": false
+    },
+    {
+      "filename": "home-mixer/util/retry.rs",
+      "status": "added",
+      "additions": 41,
+      "deletions": 0,
       "tracked": false
     },
     {
@@ -951,8 +1118,8 @@
     {
       "filename": "home-mixer/util/video_carousel.rs",
       "status": "modified",
-      "additions": 11,
-      "deletions": 2,
+      "additions": 15,
+      "deletions": 3,
       "tracked": false
     },
     {
@@ -1000,8 +1167,8 @@
     {
       "filename": "phoenix/crates/common/xai-recsys/src/util.rs",
       "status": "modified",
-      "additions": 1532,
-      "deletions": 35,
+      "additions": 68,
+      "deletions": 52,
       "tracked": false
     },
     {
@@ -1014,42 +1181,56 @@
     {
       "filename": "phoenix/crates/serving/xai-recsys-engine/src/adler32.rs",
       "status": "modified",
-      "additions": 438,
-      "deletions": 48,
+      "additions": 29,
+      "deletions": 31,
+      "tracked": false
+    },
+    {
+      "filename": "phoenix/crates/serving/xai-recsys-engine/src/bin/checkpoint_server.rs",
+      "status": "modified",
+      "additions": 24,
+      "deletions": 5,
       "tracked": false
     },
     {
       "filename": "phoenix/crates/serving/xai-recsys-engine/src/checkpoint_gateway_tests.rs",
       "status": "modified",
-      "additions": 345,
+      "additions": 334,
       "deletions": 0,
       "tracked": false
     },
     {
       "filename": "phoenix/crates/serving/xai-recsys-engine/src/checkpoint_gateway.rs",
       "status": "modified",
-      "additions": 180,
-      "deletions": 13,
+      "additions": 629,
+      "deletions": 10,
       "tracked": false
     },
     {
       "filename": "phoenix/crates/serving/xai-recsys-engine/src/checkpoint_policy.rs",
       "status": "modified",
-      "additions": 102,
-      "deletions": 3,
+      "additions": 25,
+      "deletions": 7,
+      "tracked": false
+    },
+    {
+      "filename": "phoenix/crates/serving/xai-recsys-engine/src/checkpoint_proxy.rs",
+      "status": "modified",
+      "additions": 1824,
+      "deletions": 24,
       "tracked": false
     },
     {
       "filename": "phoenix/crates/serving/xai-recsys-engine/src/checkpoint_store.rs",
       "status": "modified",
-      "additions": 2047,
-      "deletions": 107,
+      "additions": 2053,
+      "deletions": 108,
       "tracked": false
     },
     {
       "filename": "phoenix/crates/serving/xai-recsys-engine/src/emb_table_o2.rs",
       "status": "added",
-      "additions": 671,
+      "additions": 674,
       "deletions": 0,
       "tracked": false
     },
@@ -1096,17 +1277,31 @@
       "tracked": false
     },
     {
+      "filename": "phoenix/crates/serving/xai-recsys-proto/build.rs",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 0,
+      "tracked": false
+    },
+    {
       "filename": "phoenix/crates/serving/xai-recsys-proto/proto/recsys.proto",
       "status": "modified",
-      "additions": 25,
-      "deletions": 0,
+      "additions": 52,
+      "deletions": 1,
       "tracked": false
     },
     {
       "filename": "phoenix/crates/serving/xai-recsys-proto/src/lib.rs",
       "status": "modified",
-      "additions": 32,
+      "additions": 35,
       "deletions": 0,
+      "tracked": false
+    },
+    {
+      "filename": "phoenix/crates/serving/xai-recsys-sid-retrieval/src/index.rs",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 2,
       "tracked": false
     },
     {
@@ -1180,10 +1375,17 @@
       "tracked": false
     },
     {
+      "filename": "phoenix/crates/x-product/xai-user-debias/src/model.rs",
+      "status": "modified",
+      "additions": 4,
+      "deletions": 2,
+      "tracked": false
+    },
+    {
       "filename": "phoenix/python/common/xai-proto/proto/recsys.proto",
       "status": "modified",
-      "additions": 25,
-      "deletions": 0,
+      "additions": 52,
+      "deletions": 1,
       "tracked": false
     },
     {
@@ -1196,7 +1398,7 @@
     {
       "filename": "phoenix/xrex/configs/data_feeds.py",
       "status": "modified",
-      "additions": 0,
+      "additions": 4,
       "deletions": 0,
       "tracked": false
     },
@@ -1208,10 +1410,17 @@
       "tracked": false
     },
     {
+      "filename": "phoenix/xrex/configs/xrecsys_two_tower.py",
+      "status": "modified",
+      "additions": 51,
+      "deletions": 9,
+      "tracked": false
+    },
+    {
       "filename": "phoenix/xrex/configs/xrecsys.py",
       "status": "modified",
-      "additions": 0,
-      "deletions": 0,
+      "additions": 3,
+      "deletions": 1,
       "tracked": false
     },
     {
@@ -1236,6 +1445,13 @@
       "tracked": false
     },
     {
+      "filename": "phoenix/xrex/cutedsl/fp8_transpose.py",
+      "status": "modified",
+      "additions": 40,
+      "deletions": 7,
+      "tracked": false
+    },
+    {
       "filename": "phoenix/xrex/cutedsl/qk_norm_rope_backward.py",
       "status": "modified",
       "additions": 0,
@@ -1252,8 +1468,8 @@
     {
       "filename": "phoenix/xrex/cutedsl/ranker_attention_fa4.py",
       "status": "modified",
-      "additions": 4,
-      "deletions": 12,
+      "additions": 66,
+      "deletions": 54,
       "tracked": false
     },
     {
@@ -1264,9 +1480,16 @@
       "tracked": false
     },
     {
+      "filename": "phoenix/xrex/cutedsl/rms_norm_backward.py",
+      "status": "added",
+      "additions": 196,
+      "deletions": 0,
+      "tracked": false
+    },
+    {
       "filename": "phoenix/xrex/data/parquet_recsys.py",
       "status": "modified",
-      "additions": 0,
+      "additions": 118,
       "deletions": 0,
       "tracked": false
     },
@@ -1294,7 +1517,7 @@
     {
       "filename": "phoenix/xrex/data/recsys/recsys_batch.py",
       "status": "modified",
-      "additions": 0,
+      "additions": 112,
       "deletions": 0,
       "tracked": false
     },
@@ -1306,7 +1529,42 @@
       "tracked": false
     },
     {
+      "filename": "phoenix/xrex/data/recsys/teacher_ad_table.py",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "tracked": false
+    },
+    {
+      "filename": "phoenix/xrex/data/rust_kafka_recsys.py",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "tracked": false
+    },
+    {
       "filename": "phoenix/xrex/data/rust_parquet_recsys.py",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "tracked": false
+    },
+    {
+      "filename": "phoenix/xrex/data/streaming/history_url_embedding.py",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "tracked": false
+    },
+    {
+      "filename": "phoenix/xrex/data/streaming/kafkaconsumer.py",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "tracked": false
+    },
+    {
+      "filename": "phoenix/xrex/data/streaming/kafkadispatcherloader.py",
       "status": "modified",
       "additions": 0,
       "deletions": 0,
@@ -1336,7 +1594,7 @@
     {
       "filename": "phoenix/xrex/inference/model_runner.py",
       "status": "modified",
-      "additions": 2,
+      "additions": 0,
       "deletions": 0,
       "tracked": false
     },
@@ -1355,7 +1613,35 @@
       "tracked": false
     },
     {
+      "filename": "phoenix/xrex/models/layers.py",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "tracked": false
+    },
+    {
       "filename": "phoenix/xrex/models/loss_recsys.py",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "tracked": false
+    },
+    {
+      "filename": "phoenix/xrex/models/normalization.py",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "tracked": false
+    },
+    {
+      "filename": "phoenix/xrex/models/page_critic_only.py",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "tracked": false
+    },
+    {
+      "filename": "phoenix/xrex/models/page_critic.py",
       "status": "modified",
       "additions": 0,
       "deletions": 0,
@@ -1378,8 +1664,8 @@
     {
       "filename": "phoenix/xrex/models/recsys_model.py",
       "status": "modified",
-      "additions": 49,
-      "deletions": 3,
+      "additions": 0,
+      "deletions": 0,
       "tracked": false
     },
     {
@@ -1397,6 +1683,13 @@
       "tracked": false
     },
     {
+      "filename": "phoenix/xrex/models/remat.py",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "tracked": false
+    },
+    {
       "filename": "phoenix/xrex/models/search_distill.py",
       "status": "added",
       "additions": 0,
@@ -1406,7 +1699,35 @@
     {
       "filename": "phoenix/xrex/models/testdata/teacheremb_index_pairs.json",
       "status": "added",
-      "additions": 18,
+      "additions": 0,
+      "deletions": 0,
+      "tracked": false
+    },
+    {
+      "filename": "phoenix/xrex/models/transformer.py",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "tracked": false
+    },
+    {
+      "filename": "phoenix/xrex/optimizers/optim.py",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "tracked": false
+    },
+    {
+      "filename": "phoenix/xrex/optimizers/recsys/dense_optim.py",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "tracked": false
+    },
+    {
+      "filename": "phoenix/xrex/optimizers/recsys/muon_h.py",
+      "status": "added",
+      "additions": 0,
       "deletions": 0,
       "tracked": false
     },
@@ -1419,6 +1740,13 @@
     },
     {
       "filename": "phoenix/xrex/settings.py",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "tracked": false
+    },
+    {
+      "filename": "phoenix/xrex/testing.py",
       "status": "modified",
       "additions": 0,
       "deletions": 0,
@@ -1448,8 +1776,8 @@
     {
       "filename": "phoenix/xrex/train/recsys_bundle_export.py",
       "status": "modified",
-      "additions": 17,
-      "deletions": 2,
+      "additions": 0,
+      "deletions": 0,
       "tracked": false
     },
     {
@@ -1462,22 +1790,22 @@
     {
       "filename": "phoenix/xrex/train/trainer.py",
       "status": "modified",
-      "additions": 9,
+      "additions": 0,
       "deletions": 0,
       "tracked": false
     },
     {
       "filename": "phoenix/xrex/utils/aot_precompile_status.py",
       "status": "added",
-      "additions": 279,
+      "additions": 0,
       "deletions": 0,
       "tracked": false
     },
     {
       "filename": "phoenix/xrex/utils/aot.py",
       "status": "modified",
-      "additions": 77,
-      "deletions": 6,
+      "additions": 0,
+      "deletions": 0,
       "tracked": false
     },
     {
@@ -1488,7 +1816,21 @@
       "tracked": false
     },
     {
+      "filename": "phoenix/xrex/utils/checkpoint_o2.py",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "tracked": false
+    },
+    {
       "filename": "phoenix/xrex/utils/metadata.py",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "tracked": false
+    },
+    {
+      "filename": "phoenix/xrex/utils/metrics.py",
       "status": "modified",
       "additions": 0,
       "deletions": 0,
@@ -1504,57 +1846,92 @@
     {
       "filename": "safety-label-source/connect.rs",
       "status": "modified",
-      "additions": 7,
-      "deletions": 3,
+      "additions": 0,
+      "deletions": 0,
+      "tracked": false
+    },
+    {
+      "filename": "safety-label-source/consistency.rs",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
       "tracked": false
     },
     {
       "filename": "safety-label-source/decode.rs",
       "status": "modified",
-      "additions": 934,
-      "deletions": 8,
+      "additions": 0,
+      "deletions": 0,
       "tracked": false
     },
     {
       "filename": "safety-label-source/dragonfly.rs",
       "status": "modified",
-      "additions": 92,
-      "deletions": 2644,
+      "additions": 0,
+      "deletions": 0,
       "tracked": false
     },
     {
       "filename": "safety-label-source/dragonfly/cache.rs",
       "status": "added",
-      "additions": 819,
+      "additions": 0,
       "deletions": 0,
+      "tracked": false
+    },
+    {
+      "filename": "safety-label-source/dragonfly/cache.rs",
+      "status": "modified",
+      "additions": 299,
+      "deletions": 126,
       "tracked": false
     },
     {
       "filename": "safety-label-source/dragonfly/envelope.rs",
       "status": "added",
-      "additions": 453,
+      "additions": 0,
       "deletions": 0,
+      "tracked": false
+    },
+    {
+      "filename": "safety-label-source/dragonfly/envelope.rs",
+      "status": "modified",
+      "additions": 362,
+      "deletions": 100,
       "tracked": false
     },
     {
       "filename": "safety-label-source/dragonfly/invalidator.rs",
       "status": "added",
-      "additions": 303,
+      "additions": 0,
       "deletions": 0,
+      "tracked": false
+    },
+    {
+      "filename": "safety-label-source/dragonfly/invalidator.rs",
+      "status": "modified",
+      "additions": 106,
+      "deletions": 137,
       "tracked": false
     },
     {
       "filename": "safety-label-source/dragonfly/shadow.rs",
       "status": "added",
-      "additions": 1392,
+      "additions": 0,
       "deletions": 0,
+      "tracked": false
+    },
+    {
+      "filename": "safety-label-source/dragonfly/shadow.rs",
+      "status": "modified",
+      "additions": 157,
+      "deletions": 88,
       "tracked": false
     },
     {
       "filename": "safety-label-source/lib.rs",
       "status": "modified",
-      "additions": 1,
-      "deletions": 1,
+      "additions": 0,
+      "deletions": 0,
       "tracked": false
     },
     {
@@ -1565,17 +1942,73 @@
       "tracked": false
     },
     {
+      "filename": "safety-label-source/mh_client.rs",
+      "status": "removed",
+      "additions": 0,
+      "deletions": 0,
+      "tracked": false
+    },
+    {
+      "filename": "safety-label-source/probe.rs",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "tracked": false
+    },
+    {
+      "filename": "safety-label-source/proptest.rs",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "tracked": false
+    },
+    {
+      "filename": "safety-label-source/proptest.rs",
+      "status": "modified",
+      "additions": 494,
+      "deletions": 69,
+      "tracked": false
+    },
+    {
       "filename": "safety-label-source/remote.rs",
       "status": "modified",
-      "additions": 89,
-      "deletions": 69,
+      "additions": 0,
+      "deletions": 0,
+      "tracked": false
+    },
+    {
+      "filename": "safety-label-source/response.rs",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
       "tracked": false
     },
     {
       "filename": "safety-label-source/source.rs",
       "status": "modified",
-      "additions": 116,
-      "deletions": 16,
+      "additions": 0,
+      "deletions": 0,
+      "tracked": false
+    },
+    {
+      "filename": "safety-label-source/strato_warm.rs",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "tracked": false
+    },
+    {
+      "filename": "safety-label-source/testing.rs",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "tracked": false
+    },
+    {
+      "filename": "safety-label-source/warmer.rs",
+      "status": "removed",
+      "additions": 0,
+      "deletions": 0,
       "tracked": false
     },
     {
@@ -1586,9 +2019,65 @@
       "tracked": false
     },
     {
+      "filename": "thunder/args.rs",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "tracked": false
+    },
+    {
       "filename": "thunder/kafka_utils.rs",
       "status": "modified",
-      "additions": 2,
+      "additions": 0,
+      "deletions": 0,
+      "tracked": false
+    },
+    {
+      "filename": "thunder/kafka/tweet_events_listener_v2.rs",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "tracked": false
+    },
+    {
+      "filename": "thunder/kafka/tweet_events_listener.rs",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "tracked": false
+    },
+    {
+      "filename": "thunder/main.rs",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "tracked": false
+    },
+    {
+      "filename": "thunder/metrics.rs",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "tracked": false
+    },
+    {
+      "filename": "thunder/posts/post_store.rs",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "tracked": false
+    },
+    {
+      "filename": "thunder/strato_client.rs",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "tracked": false
+    },
+    {
+      "filename": "thunder/thunder_service.rs",
+      "status": "modified",
+      "additions": 0,
       "deletions": 0,
       "tracked": false
     },
@@ -1629,7 +2118,21 @@
     },
     {
       "filename": "visibility-filtering-client/discovery.rs",
+      "status": "removed",
+      "additions": 0,
+      "deletions": 0,
+      "tracked": false
+    },
+    {
+      "filename": "visibility-filtering-client/graphql_results.rs",
       "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "tracked": false
+    },
+    {
+      "filename": "visibility-filtering-client/invariants_tests.rs",
+      "status": "added",
       "additions": 0,
       "deletions": 0,
       "tracked": false
@@ -1644,12 +2147,19 @@
     {
       "filename": "visibility-filtering-client/links.rs",
       "status": "modified",
-      "additions": 1,
+      "additions": 0,
       "deletions": 0,
       "tracked": false
     },
     {
       "filename": "visibility-filtering-client/metrics.rs",
+      "status": "removed",
+      "additions": 0,
+      "deletions": 0,
+      "tracked": false
+    },
+    {
+      "filename": "visibility-filtering-client/models.rs",
       "status": "modified",
       "additions": 0,
       "deletions": 0,
@@ -1658,8 +2168,15 @@
     {
       "filename": "visibility-filtering-client/notifications.rs",
       "status": "modified",
-      "additions": 4,
-      "deletions": 5,
+      "additions": 0,
+      "deletions": 0,
+      "tracked": false
+    },
+    {
+      "filename": "visibility-filtering-client/proptests.rs",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
       "tracked": false
     },
     {
@@ -1684,45 +2201,115 @@
       "tracked": false
     },
     {
-      "filename": "visibility-filtering/caller_identity.rs",
+      "filename": "visibility-filtering-client/vf_rpc.rs",
       "status": "modified",
-      "additions": 157,
-      "deletions": 9,
+      "additions": 0,
+      "deletions": 0,
+      "tracked": false
+    },
+    {
+      "filename": "visibility-filtering/caller_identity.rs",
+      "status": "removed",
+      "additions": 0,
+      "deletions": 0,
+      "tracked": false
+    },
+    {
+      "filename": "visibility-filtering/clients/about_this_account_client.rs",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 5,
       "tracked": false
     },
     {
       "filename": "visibility-filtering/clients/article_client.rs",
       "status": "modified",
-      "additions": 59,
-      "deletions": 60,
+      "additions": 0,
+      "deletions": 0,
+      "tracked": false
+    },
+    {
+      "filename": "visibility-filtering/clients/gizmoduck_client.rs",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "tracked": false
+    },
+    {
+      "filename": "visibility-filtering/clients/hedge.rs",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "tracked": false
+    },
+    {
+      "filename": "visibility-filtering/clients/label_warm_client.rs",
+      "status": "removed",
+      "additions": 0,
+      "deletions": 0,
+      "tracked": false
+    },
+    {
+      "filename": "visibility-filtering/clients/mod.rs",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
       "tracked": false
     },
     {
       "filename": "visibility-filtering/clients/socialgraph_client.rs",
       "status": "modified",
-      "additions": 331,
-      "deletions": 7,
+      "additions": 0,
+      "deletions": 0,
+      "tracked": false
+    },
+    {
+      "filename": "visibility-filtering/clients/strato.rs",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "tracked": false
+    },
+    {
+      "filename": "visibility-filtering/clients/trusted_friends_client.rs",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "tracked": false
+    },
+    {
+      "filename": "visibility-filtering/clients/user_devices_client.rs",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "tracked": false
+    },
+    {
+      "filename": "visibility-filtering/clients/user_location_client.rs",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
       "tracked": false
     },
     {
       "filename": "visibility-filtering/config.rs",
       "status": "modified",
-      "additions": 2,
-      "deletions": 37,
+      "additions": 0,
+      "deletions": 0,
       "tracked": false
     },
     {
       "filename": "visibility-filtering/evaluate_tweets.rs",
       "status": "modified",
-      "additions": 3,
-      "deletions": 12,
+      "additions": 0,
+      "deletions": 0,
       "tracked": false
     },
     {
       "filename": "visibility-filtering/evaluate_tweets/tests.rs",
       "status": "modified",
       "additions": 0,
-      "deletions": 3,
+      "deletions": 0,
       "tracked": false
     },
     {
@@ -1742,8 +2329,43 @@
     {
       "filename": "visibility-filtering/get_safety_labels.rs",
       "status": "modified",
-      "additions": 59,
-      "deletions": 24,
+      "additions": 0,
+      "deletions": 0,
+      "tracked": false
+    },
+    {
+      "filename": "visibility-filtering/hydration/batch.rs",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "tracked": false
+    },
+    {
+      "filename": "visibility-filtering/hydration/community_source.rs",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "tracked": false
+    },
+    {
+      "filename": "visibility-filtering/hydration/decode/article.rs",
+      "status": "removed",
+      "additions": 0,
+      "deletions": 0,
+      "tracked": false
+    },
+    {
+      "filename": "visibility-filtering/hydration/decode/author.rs",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "tracked": false
+    },
+    {
+      "filename": "visibility-filtering/hydration/decode/mod.rs",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
       "tracked": false
     },
     {
@@ -1756,6 +2378,13 @@
     {
       "filename": "visibility-filtering/hydration/decode/viewer.rs",
       "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "tracked": false
+    },
+    {
+      "filename": "visibility-filtering/hydration/demand.rs",
+      "status": "added",
       "additions": 0,
       "deletions": 0,
       "tracked": false
@@ -1775,10 +2404,17 @@
       "tracked": false
     },
     {
+      "filename": "visibility-filtering/hydration/fetcher.rs",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "tracked": false
+    },
+    {
       "filename": "visibility-filtering/hydration/hydrator.rs",
       "status": "modified",
-      "additions": 5,
-      "deletions": 12,
+      "additions": 0,
+      "deletions": 0,
       "tracked": false
     },
     {
@@ -1791,8 +2427,8 @@
     {
       "filename": "visibility-filtering/hydration/mod.rs",
       "status": "modified",
-      "additions": 1,
-      "deletions": 1,
+      "additions": 0,
+      "deletions": 0,
       "tracked": false
     },
     {
@@ -1812,29 +2448,113 @@
     {
       "filename": "visibility-filtering/hydration/sources.rs",
       "status": "modified",
-      "additions": 1,
-      "deletions": 2,
+      "additions": 0,
+      "deletions": 0,
+      "tracked": false
+    },
+    {
+      "filename": "visibility-filtering/hydration/sources/about_this_account.rs",
+      "status": "removed",
+      "additions": 0,
+      "deletions": 0,
       "tracked": false
     },
     {
       "filename": "visibility-filtering/hydration/sources/articles.rs",
-      "status": "modified",
-      "additions": 114,
-      "deletions": 95,
+      "status": "removed",
+      "additions": 0,
+      "deletions": 0,
+      "tracked": false
+    },
+    {
+      "filename": "visibility-filtering/hydration/sources/communities.rs",
+      "status": "removed",
+      "additions": 0,
+      "deletions": 0,
       "tracked": false
     },
     {
       "filename": "visibility-filtering/hydration/sources/fake_backends.rs",
       "status": "modified",
-      "additions": 131,
-      "deletions": 11,
+      "additions": 0,
+      "deletions": 0,
+      "tracked": false
+    },
+    {
+      "filename": "visibility-filtering/hydration/sources/geoduck.rs",
+      "status": "removed",
+      "additions": 0,
+      "deletions": 0,
+      "tracked": false
+    },
+    {
+      "filename": "visibility-filtering/hydration/sources/gizmoduck.rs",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
       "tracked": false
     },
     {
       "filename": "visibility-filtering/hydration/sources/in_memory.rs",
       "status": "modified",
-      "additions": 2,
-      "deletions": 8,
+      "additions": 0,
+      "deletions": 0,
+      "tracked": false
+    },
+    {
+      "filename": "visibility-filtering/hydration/sources/notifinfra.rs",
+      "status": "removed",
+      "additions": 0,
+      "deletions": 0,
+      "tracked": false
+    },
+    {
+      "filename": "visibility-filtering/hydration/sources/safety_labels.rs",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "tracked": false
+    },
+    {
+      "filename": "visibility-filtering/hydration/sources/socialgraph.rs",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "tracked": false
+    },
+    {
+      "filename": "visibility-filtering/hydration/sources/strato.rs",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "tracked": false
+    },
+    {
+      "filename": "visibility-filtering/hydration/sources/strato.rs",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "tracked": false
+    },
+    {
+      "filename": "visibility-filtering/hydration/sources/tes.rs",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "tracked": false
+    },
+    {
+      "filename": "visibility-filtering/hydration/sources/trusted_friends.rs",
+      "status": "removed",
+      "additions": 0,
+      "deletions": 0,
+      "tracked": false
+    },
+    {
+      "filename": "visibility-filtering/hydration/sources/wingman.rs",
+      "status": "removed",
+      "additions": 0,
+      "deletions": 0,
       "tracked": false
     },
     {
@@ -1845,9 +2565,37 @@
       "tracked": false
     },
     {
-      "filename": "visibility-filtering/hydration/store/key_origin.rs",
+      "filename": "visibility-filtering/hydration/store/conversation_root.rs",
       "status": "modified",
-      "additions": 17,
+      "additions": 0,
+      "deletions": 0,
+      "tracked": false
+    },
+    {
+      "filename": "visibility-filtering/hydration/store/edges.rs",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "tracked": false
+    },
+    {
+      "filename": "visibility-filtering/hydration/store/key_origin.rs",
+      "status": "removed",
+      "additions": 0,
+      "deletions": 0,
+      "tracked": false
+    },
+    {
+      "filename": "visibility-filtering/hydration/store/keys.rs",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "tracked": false
+    },
+    {
+      "filename": "visibility-filtering/hydration/store/keys.rs",
+      "status": "modified",
+      "additions": 0,
       "deletions": 0,
       "tracked": false
     },
@@ -1861,8 +2609,8 @@
     {
       "filename": "visibility-filtering/hydration/store/resolve.rs",
       "status": "modified",
-      "additions": 2,
-      "deletions": 10,
+      "additions": 0,
+      "deletions": 0,
       "tracked": false
     },
     {
@@ -1876,28 +2624,63 @@
       "filename": "visibility-filtering/ingress.rs",
       "status": "modified",
       "additions": 0,
-      "deletions": 2,
+      "deletions": 0,
+      "tracked": false
+    },
+    {
+      "filename": "visibility-filtering/lib.rs",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "tracked": false
+    },
+    {
+      "filename": "visibility-filtering/main.rs",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
       "tracked": false
     },
     {
       "filename": "visibility-filtering/metrics/families.rs",
       "status": "modified",
-      "additions": 2,
-      "deletions": 2,
+      "additions": 0,
+      "deletions": 0,
       "tracked": false
     },
     {
       "filename": "visibility-filtering/metrics/mod.rs",
       "status": "modified",
-      "additions": 3,
-      "deletions": 3,
+      "additions": 0,
+      "deletions": 0,
+      "tracked": false
+    },
+    {
+      "filename": "visibility-filtering/models/author.rs",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "tracked": false
+    },
+    {
+      "filename": "visibility-filtering/models/conversation_control.rs",
+      "status": "removed",
+      "additions": 0,
+      "deletions": 0,
       "tracked": false
     },
     {
       "filename": "visibility-filtering/models/mod.rs",
       "status": "modified",
-      "additions": 1,
-      "deletions": 2,
+      "additions": 0,
+      "deletions": 0,
+      "tracked": false
+    },
+    {
+      "filename": "visibility-filtering/models/safety_labels.rs",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
       "tracked": false
     },
     {
@@ -1924,8 +2707,8 @@
     {
       "filename": "visibility-filtering/params.rs",
       "status": "modified",
-      "additions": 5,
-      "deletions": 4,
+      "additions": 0,
+      "deletions": 0,
       "tracked": false
     },
     {
@@ -1936,8 +2719,16 @@
       "tracked": false
     },
     {
-      "filename": "visibility-filtering/params/limited_actions_policy.rs",
-      "status": "modified",
+      "filename": "visibility-filtering/params/limited_actions_copy.rs",
+      "status": "removed",
+      "additions": 0,
+      "deletions": 0,
+      "tracked": false
+    },
+    {
+      "filename": "visibility-filtering/params/limited_actions.rs",
+      "status": "renamed",
+      "previousFilename": "visibility-filtering/params/limited_actions_policy.rs",
       "additions": 0,
       "deletions": 0,
       "tracked": false
@@ -1945,40 +2736,152 @@
     {
       "filename": "visibility-filtering/post_evaluator.rs",
       "status": "modified",
-      "additions": 8,
-      "deletions": 13,
+      "additions": 0,
+      "deletions": 0,
       "tracked": false
     },
     {
       "filename": "visibility-filtering/post_evaluator/author.rs",
       "status": "modified",
       "additions": 0,
-      "deletions": 2,
+      "deletions": 0,
+      "tracked": false
+    },
+    {
+      "filename": "visibility-filtering/post_evaluator/notification.rs",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
       "tracked": false
     },
     {
       "filename": "visibility-filtering/post_evaluator/retweet.rs",
       "status": "modified",
-      "additions": 39,
-      "deletions": 42,
+      "additions": 0,
+      "deletions": 0,
+      "tracked": false
+    },
+    {
+      "filename": "visibility-filtering/post_evaluator/tests.rs",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "tracked": false
+    },
+    {
+      "filename": "visibility-filtering/proptest/batch_invariance.rs",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "tracked": false
+    },
+    {
+      "filename": "visibility-filtering/proptest/batch_invariance.rs",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "tracked": false
+    },
+    {
+      "filename": "visibility-filtering/proptest/codecs.rs",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "tracked": false
+    },
+    {
+      "filename": "visibility-filtering/proptest/codecs.rs",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "tracked": false
+    },
+    {
+      "filename": "visibility-filtering/proptest/fault_injection.rs",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "tracked": false
+    },
+    {
+      "filename": "visibility-filtering/proptest/fault_injection.rs",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "tracked": false
+    },
+    {
+      "filename": "visibility-filtering/proptest/mod.rs",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "tracked": false
+    },
+    {
+      "filename": "visibility-filtering/proptest/mod.rs",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "tracked": false
+    },
+    {
+      "filename": "visibility-filtering/proptest/policy_fold.rs",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "tracked": false
+    },
+    {
+      "filename": "visibility-filtering/proptest/why_differential.rs",
+      "status": "removed",
+      "additions": 0,
+      "deletions": 0,
+      "tracked": false
+    },
+    {
+      "filename": "visibility-filtering/proptest/world.rs",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "tracked": false
+    },
+    {
+      "filename": "visibility-filtering/proptest/world.rs",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
       "tracked": false
     },
     {
       "filename": "visibility-filtering/quote.rs",
       "status": "modified",
-      "additions": 3,
-      "deletions": 12,
+      "additions": 0,
+      "deletions": 0,
       "tracked": false
     },
     {
       "filename": "visibility-filtering/quote/tests.rs",
       "status": "modified",
-      "additions": 123,
-      "deletions": 183,
+      "additions": 0,
+      "deletions": 0,
       "tracked": false
     },
     {
-      "filename": "visibility-filtering/rules/author_rules.rs",
+      "filename": "visibility-filtering/result_label.rs",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "tracked": false
+    },
+    {
+      "filename": "visibility-filtering/rules/action_kind.rs",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "tracked": false
+    },
+    {
+      "filename": "visibility-filtering/rules/catalog.rs",
       "status": "modified",
       "additions": 0,
       "deletions": 0,
@@ -1987,6 +2890,20 @@
     {
       "filename": "visibility-filtering/rules/context.rs",
       "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "tracked": false
+    },
+    {
+      "filename": "visibility-filtering/rules/defaults.rs",
+      "status": "removed",
+      "additions": 0,
+      "deletions": 0,
+      "tracked": false
+    },
+    {
+      "filename": "visibility-filtering/rules/demand.rs",
+      "status": "added",
       "additions": 0,
       "deletions": 0,
       "tracked": false
@@ -2006,14 +2923,98 @@
       "tracked": false
     },
     {
+      "filename": "visibility-filtering/rules/golden_corpus/age_verification.rs",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "tracked": false
+    },
+    {
       "filename": "visibility-filtering/rules/golden_corpus/article.rs",
       "status": "modified",
-      "additions": 50,
-      "deletions": 55,
+      "additions": 0,
+      "deletions": 0,
+      "tracked": false
+    },
+    {
+      "filename": "visibility-filtering/rules/golden_corpus/community.rs",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "tracked": false
+    },
+    {
+      "filename": "visibility-filtering/rules/golden_corpus/conversation_control.rs",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "tracked": false
+    },
+    {
+      "filename": "visibility-filtering/rules/golden_corpus/exclusive_content.rs",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "tracked": false
+    },
+    {
+      "filename": "visibility-filtering/rules/golden_corpus/label_interstitial.rs",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "tracked": false
+    },
+    {
+      "filename": "visibility-filtering/rules/golden_corpus/local_tweet.rs",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "tracked": false
+    },
+    {
+      "filename": "visibility-filtering/rules/golden_corpus/mod.rs",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
       "tracked": false
     },
     {
       "filename": "visibility-filtering/rules/golden_corpus/notifications.rs",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "tracked": false
+    },
+    {
+      "filename": "visibility-filtering/rules/golden_corpus/oon_media.rs",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "tracked": false
+    },
+    {
+      "filename": "visibility-filtering/rules/golden_corpus/oon_tweet_label.rs",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "tracked": false
+    },
+    {
+      "filename": "visibility-filtering/rules/golden_corpus/oon_user_label.rs",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "tracked": false
+    },
+    {
+      "filename": "visibility-filtering/rules/golden_corpus/post_notifications.rs",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "tracked": false
+    },
+    {
+      "filename": "visibility-filtering/rules/golden_corpus/trusted_friends.rs",
       "status": "modified",
       "additions": 0,
       "deletions": 0,
@@ -2029,7 +3030,7 @@
     {
       "filename": "visibility-filtering/rules/levels.rs",
       "status": "modified",
-      "additions": 1,
+      "additions": 0,
       "deletions": 0,
       "tracked": true
     },
@@ -2048,35 +3049,14 @@
       "tracked": false
     },
     {
-      "filename": "visibility-filtering/rules/rule_spec/features.rs",
-      "status": "modified",
+      "filename": "visibility-filtering/rules/rule_spec/compiled.rs",
+      "status": "added",
       "additions": 0,
       "deletions": 0,
       "tracked": false
     },
     {
-      "filename": "visibility-filtering/rules/rule_spec/features/article.rs",
-      "status": "modified",
-      "additions": 5,
-      "deletions": 19,
-      "tracked": false
-    },
-    {
-      "filename": "visibility-filtering/rules/rule_spec/features/compound.rs",
-      "status": "modified",
-      "additions": 4,
-      "deletions": 8,
-      "tracked": false
-    },
-    {
-      "filename": "visibility-filtering/rules/rule_spec/features/request.rs",
-      "status": "modified",
-      "additions": 0,
-      "deletions": 0,
-      "tracked": false
-    },
-    {
-      "filename": "visibility-filtering/rules/rule_spec/features/viewer.rs",
+      "filename": "visibility-filtering/rules/rule_spec/conditions.rs",
       "status": "modified",
       "additions": 0,
       "deletions": 0,
@@ -2084,6 +3064,34 @@
     },
     {
       "filename": "visibility-filtering/rules/rule_spec/laws.rs",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "tracked": false
+    },
+    {
+      "filename": "visibility-filtering/rules/rule_spec/observed.rs",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "tracked": false
+    },
+    {
+      "filename": "visibility-filtering/rules/rule_spec/predicates.rs",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "tracked": false
+    },
+    {
+      "filename": "visibility-filtering/rules/rule_spec/rule.rs",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "tracked": false
+    },
+    {
+      "filename": "visibility-filtering/rules/safety_level.rs",
       "status": "modified",
       "additions": 0,
       "deletions": 0,
@@ -2099,15 +3107,29 @@
     {
       "filename": "visibility-filtering/scenario.rs",
       "status": "modified",
-      "additions": 1,
-      "deletions": 11,
+      "additions": 0,
+      "deletions": 0,
       "tracked": false
     },
     {
       "filename": "visibility-filtering/server_deps.rs",
       "status": "modified",
-      "additions": 10,
-      "deletions": 10,
+      "additions": 0,
+      "deletions": 0,
+      "tracked": false
+    },
+    {
+      "filename": "visibility-filtering/server.rs",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "tracked": false
+    },
+    {
+      "filename": "visibility-filtering/staging/reference/mod.rs",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
       "tracked": false
     },
     {
@@ -2139,6 +3161,13 @@
       "tracked": false
     },
     {
+      "filename": "visibility-filtering/treatment/rpc/tests.rs",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "tracked": false
+    },
+    {
       "filename": "visibility-filtering/treatment/thrift.rs",
       "status": "modified",
       "additions": 0,
@@ -2153,10 +3182,17 @@
       "tracked": false
     },
     {
+      "filename": "visibility-filtering/verdict_gate.rs",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "tracked": false
+    },
+    {
       "filename": "visibility-filtering/why.rs",
       "status": "modified",
-      "additions": 2,
-      "deletions": 5,
+      "additions": 0,
+      "deletions": 0,
       "tracked": false
     },
     {
@@ -2167,87 +3203,10 @@
       "tracked": false
     },
     {
-      "filename": "vm-ranker/config_sync.rs",
-      "status": "modified",
-      "additions": 0,
-      "deletions": 0,
-      "tracked": false
-    },
-    {
-      "filename": "vm-ranker/metrics.rs",
-      "status": "modified",
-      "additions": 0,
-      "deletions": 0,
-      "tracked": false
-    },
-    {
       "filename": "vm-ranker/params.rs",
       "status": "modified",
-      "additions": 26,
-      "deletions": 20,
-      "tracked": true
-    },
-    {
-      "filename": "vm-ranker/scoring/content_dedup.rs",
-      "status": "added",
       "additions": 0,
       "deletions": 0,
-      "tracked": false
-    },
-    {
-      "filename": "vm-ranker/scoring/mod.rs",
-      "status": "modified",
-      "additions": 46,
-      "deletions": 8,
-      "tracked": true
-    },
-    {
-      "filename": "vm-ranker/scoring/negativity_demotion.rs",
-      "status": "added",
-      "additions": 0,
-      "deletions": 0,
-      "tracked": true
-    },
-    {
-      "filename": "vm-ranker/scoring/value_model.rs",
-      "status": "modified",
-      "additions": 0,
-      "deletions": 0,
-      "tracked": false
-    },
-    {
-      "filename": "xai-value-model/inputs.rs",
-      "status": "modified",
-      "additions": 0,
-      "deletions": 0,
-      "tracked": false
-    },
-    {
-      "filename": "xai-value-model/phoenix_scores.rs",
-      "status": "modified",
-      "additions": 0,
-      "deletions": 0,
-      "tracked": false
-    },
-    {
-      "filename": "xai-value-model/proto.rs",
-      "status": "modified",
-      "additions": 0,
-      "deletions": 0,
-      "tracked": false
-    },
-    {
-      "filename": "xai-value-model/scoring.rs",
-      "status": "modified",
-      "additions": 23,
-      "deletions": 15,
-      "tracked": true
-    },
-    {
-      "filename": "xai-value-model/weights.rs",
-      "status": "modified",
-      "additions": 0,
-      "deletions": 1,
       "tracked": true
     }
   ],
@@ -2399,9 +3358,9 @@
       "needsReview": true,
       "reasons": [
         {
-          "path": "vm-ranker/scoring/mod.rs",
-          "range": "L233-L247",
-          "reason": "file changed, no patch returned; review manually"
+          "path": "*",
+          "range": "",
+          "reason": "compare truncated at 300 files; review manually"
         }
       ],
       "shifted": []
@@ -2413,9 +3372,9 @@
       "needsReview": true,
       "reasons": [
         {
-          "path": "vm-ranker/params.rs",
-          "range": "L399-L410",
-          "reason": "file changed, no patch returned; review manually"
+          "path": "*",
+          "range": "",
+          "reason": "compare truncated at 300 files; review manually"
         }
       ],
       "shifted": []
@@ -2424,13 +3383,38 @@
       "slug": "cold-start-reader-language",
       "file": "content/cards/13-cold-start-reader-language.json",
       "commitSha": "f8902ae",
-      "needsReview": false,
-      "reasons": [],
+      "needsReview": true,
+      "reasons": [
+        {
+          "path": "*",
+          "range": "",
+          "reason": "compare truncated at 300 files; review manually"
+        }
+      ],
+      "shifted": []
+    },
+    {
+      "slug": "soft-nsfw-filter-now-on-by-default",
+      "file": "content/cards/16-soft-nsfw-filter-now-on-by-default.json",
+      "commitSha": "c0101e4",
+      "needsReview": true,
+      "reasons": [
+        {
+          "path": "home-mixer/params/param.rs",
+          "range": "L1114-L1119",
+          "reason": "line 1118 changed upstream"
+        },
+        {
+          "path": "home-mixer/params/param.rs",
+          "range": "L1114-L1119",
+          "reason": "lines inserted inside the range, after line 1118"
+        }
+      ],
       "shifted": [
         {
           "path": "home-mixer/params/param.rs",
-          "range": "L786-L791",
-          "newRange": "L792-L797"
+          "range": "L1114-L1119",
+          "newRange": "L1120-L1125"
         }
       ]
     }
