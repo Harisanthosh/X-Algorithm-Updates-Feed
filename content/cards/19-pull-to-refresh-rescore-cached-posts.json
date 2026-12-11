@@ -1,0 +1,50 @@
+{
+  "slug": "pull-to-refresh-rescore-cached-posts",
+  "title": "A new switch would rescore cached posts when a reader pulls to refresh",
+  "dek": "Off by default. When on, a pull to refresh gets fresh scores instead of reusing ones stored minutes earlier.",
+  "publishedAt": "2026-12-11",
+  "topics": [
+    "pipeline",
+    "scoring"
+  ],
+  "commitSha": "0045f53",
+  "commitDate": "2026-12-11",
+  "whatChanged": "Commit 0045f53 adds a switch called RescoreCachedPostsOnExplicitRefresh in home-mixer/params/param.rs. Home mixer already keeps a reader's last ranked posts in a cache for 180 seconds and, by default, reuses their stored scores on the next request, skipping the Phoenix scorer. With the new switch on, a pull to refresh or manual refresh clears those stored scores in cached_posts_query_hydrator.rs, and the new reuses_cached_scores check in query.rs then lets the Phoenix scorer run again. The switch is false in the public defaults, and no rule in the repo turns it on. Live settings can differ.",
+  "meaningForCreators": "Today a post scored for a reader a minute or two ago can keep that old score when they refresh. With this switch on, the post would be scored again with whatever has happened since, such as a burst of replies right after you posted. That is a reading of the code, not something X has stated, and it only applies where the switch is on.",
+  "action": "Do this: stay around for the first few minutes after you post and answer replies, since early activity is what a fresh score would see.",
+  "snippets": [
+    {
+      "path": "home-mixer/params/param.rs",
+      "startLine": 859,
+      "endLine": 864,
+      "highlightLines": [
+        860,
+        863
+      ],
+      "language": "rust",
+      "code": "param!(\n    RescoreCachedPostsOnExplicitRefresh,\n    bool,\n    \"rust_home_mixer_rescore_cached_posts_on_explicit_refresh\",\n    false\n);"
+    },
+    {
+      "path": "home-mixer/query_hydrators/cached_posts_query_hydrator.rs",
+      "startLine": 49,
+      "endLine": 51,
+      "highlightLines": [
+        50
+      ],
+      "language": "rust",
+      "code": "        let rescore =\n            query.params.get(RescoreCachedPostsOnExplicitRefresh) && is_explicit_refresh(query);\n        let fetch_critic = query.params.get(EnableCachedCritic) && !rescore;"
+    },
+    {
+      "path": "home-mixer/models/query.rs",
+      "startLine": 323,
+      "endLine": 325,
+      "highlightLines": [
+        324
+      ],
+      "language": "rust",
+      "code": "    pub fn reuses_cached_scores(&self) -> bool {\n        self.has_cached_posts && !self.rescore_cached_posts\n    }"
+    }
+  ],
+  "verified": true,
+  "order": 19
+}
