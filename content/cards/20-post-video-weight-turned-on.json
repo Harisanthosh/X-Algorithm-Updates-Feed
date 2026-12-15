@@ -1,0 +1,48 @@
+{
+  "slug": "post-video-weight-turned-on",
+  "title": "X turns on a weight for a post video signal and raises quotes",
+  "dek": "Default ranking weights moved: a post video head goes from 0 to 25, quotes from 5 to 7, not interested to minus 61.8.",
+  "publishedAt": "2026-12-15",
+  "topics": [
+    "scoring"
+  ],
+  "commitSha": "613091d",
+  "commitDate": "2026-12-15",
+  "whatChanged": "Commit 613091d changes three default weights in home-mixer/params/param.rs, and vm-ranker/params.rs carries the same values. The weight for the post_video prediction goes from 0.0 to 25.0, so that head now counts in the weighted score instead of being ignored. The quote weight goes from 5.0 to 7.0. The not interested weight goes from minus 55.72 to minus 61.8, a bigger penalty. The value model in home-mixer/scorers/value_model.rs reads all three. These are defaults in the public repo and live settings can differ.",
+  "meaningForCreators": "A quote is now worth more than a reply at default settings (7 against 5), and a not interested tap costs a bit more than before. The post_video head is labelled ServerTweetPostVideo in the code, and the training data groups it as IsPostedVideo; the repo does not explain it further, so how exactly it rewards video is a reading of the code, not something X has stated.",
+  "action": "Do this: write posts people want to quote with their own take, and avoid bait that earns not interested taps.",
+  "snippets": [
+    {
+      "path": "home-mixer/params/param.rs",
+      "startLine": 552,
+      "endLine": 552,
+      "highlightLines": [
+        552
+      ],
+      "language": "rust",
+      "code": "param!(QuoteWeight, f64, \"rust_home_mixer_quote_weight\", 7.0);"
+    },
+    {
+      "path": "home-mixer/params/param.rs",
+      "startLine": 577,
+      "endLine": 582,
+      "highlightLines": [
+        581
+      ],
+      "language": "rust",
+      "code": "param!(\n    PostVideoWeight,\n    f64,\n    \"rust_home_mixer_post_video_weight\",\n    25.0\n);"
+    },
+    {
+      "path": "home-mixer/params/param.rs",
+      "startLine": 608,
+      "endLine": 613,
+      "highlightLines": [
+        612
+      ],
+      "language": "rust",
+      "code": "param!(\n    NotInterestedWeight,\n    f64,\n    \"rust_home_mixer_not_interested_weight\",\n    -61.8\n);"
+    }
+  ],
+  "verified": true,
+  "order": 20
+}
