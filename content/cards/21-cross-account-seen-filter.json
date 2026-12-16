@@ -1,0 +1,50 @@
+{
+  "slug": "cross-account-seen-filter",
+  "title": "X adds a filter for posts already seen on another account on the same device",
+  "dek": "New code can hide posts that a second account on the same phone already saw. The switch is off by default.",
+  "publishedAt": "2026-12-16",
+  "topics": [
+    "filters",
+    "pipeline"
+  ],
+  "commitSha": "716b683",
+  "commitDate": "2026-12-16",
+  "whatChanged": "Commit 716b683 adds home-mixer/query_hydrators/cross_account_seen_query_hydrator.rs and home-mixer/side_effects/record_device_account_side_effect.rs. The side effect keeps a list of accounts that requested a For You feed from the same device over the last 48 hours. When the switch rust_home_mixer_enable_cross_account_seen_filter is on, the hydrator loads the home timeline seen lists of up to 5 other accounts on that device, and previously_seen_posts_filter.rs drops those posts too. The switch is false by default in home-mixer/params/param.rs and the public config has no test arm that turns it on. These are defaults in the public repo and live settings can differ.",
+  "meaningForCreators": "If it is turned on, someone who reads For You on two accounts from one phone would see your post only once, on whichever account got it first. That could mean fewer repeat impressions from the same person. This is a reading of the code, not something X has stated, and today it is off by default in the public repo.",
+  "action": "Do this: treat each impression as your one shot with that reader and make the first lines of the post count.",
+  "snippets": [
+    {
+      "path": "home-mixer/query_hydrators/cross_account_seen_query_hydrator.rs",
+      "startLine": 56,
+      "endLine": 66,
+      "highlightLines": [
+        56,
+        61
+      ],
+      "language": "rust",
+      "code": "        let other_user_ids: Vec<i64> = if query.params.get(EnableCrossAccountSeenFilter) {\n            accounts\n                .iter()\n                .map(|&(_, user_id)| user_id)\n                .filter(|&user_id| user_id != query.user_id)\n                .take(MAX_OTHER_ACCOUNTS)\n                .map(|user_id| user_id as i64)\n                .collect()\n        } else {\n            Vec::new()\n        };"
+    },
+    {
+      "path": "home-mixer/filters/previously_seen_posts_filter.rs",
+      "startLine": 16,
+      "endLine": 21,
+      "highlightLines": [
+        19
+      ],
+      "language": "rust",
+      "code": "        let bloom_filters = query\n            .bloom_filter_entries\n            .iter()\n            .chain(&query.cross_account_bloom_filter_entries)\n            .map(|e| BloomFilter::from_parts(e.size_cap, e.false_positive_rate, &e.bloom_filter))\n            .collect::<Vec<_>>();"
+    },
+    {
+      "path": "home-mixer/params/param.rs",
+      "startLine": 1751,
+      "endLine": 1756,
+      "highlightLines": [
+        1755
+      ],
+      "language": "rust",
+      "code": "param!(\n    EnableCrossAccountSeenFilter,\n    bool,\n    \"rust_home_mixer_enable_cross_account_seen_filter\",\n    false\n);"
+    }
+  ],
+  "verified": true,
+  "order": 21
+}
