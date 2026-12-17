@@ -1,0 +1,48 @@
+{
+  "slug": "feed-time-next-five-minutes-weight-on",
+  "title": "X turns on a weight for predicted feed time in the next five minutes",
+  "dek": "A ranking weight for how long a reader is predicted to stay on Home after a post moves from 0 to 0.000225 per second.",
+  "publishedAt": "2026-12-17",
+  "topics": [
+    "scoring"
+  ],
+  "commitSha": "309040d",
+  "commitDate": "2026-12-17",
+  "whatChanged": "Commit 309040d changes the default of FutureTime5mWeight in vm-ranker/params.rs from 0.0 to 0.000225. The Phoenix model has an output named home_future_time_5m, trained as time on the Home feed in a five minute window, and home-mixer/scorers/phoenix_scorer.rs turns it into seconds (times 300). In xai-value-model/scoring.rs those seconds are compared with the average of the other posts in the same request, and the difference times the weight is added to the weighted score. vm-ranker/scoring/value_model.rs only runs this step when the weight is not zero, so before this commit it did nothing. These are defaults in the public repo and live settings can differ.",
+  "meaningForCreators": "A post the model expects to keep the reader scrolling Home for longer than the other candidates gets a small plus, and one expected to end the session gets a small minus. At this weight, 60 seconds above the batch average adds 0.0135 to the score. It is measured against the other posts in the same feed request, not as a fixed bar. This only applies in the remote VM ranker: the local fallback in home-mixer/scorers/value_model.rs still sets this weight to 0.0. How much it moves rankings is a reading of the code, not something X has stated.",
+  "action": "Do this: make posts that leave readers wanting to keep scrolling, and avoid posts that make people close the app.",
+  "snippets": [
+    {
+      "path": "vm-ranker/params.rs",
+      "startLine": 90,
+      "endLine": 95,
+      "highlightLines": [
+        94
+      ],
+      "language": "rust",
+      "code": "param!(\n    FutureTime5mWeight,\n    f64,\n    \"rust_home_mixer_future_time_5m_weight\",\n    0.000225\n);"
+    },
+    {
+      "path": "xai-value-model/scoring.rs",
+      "startLine": 300,
+      "endLine": 314,
+      "highlightLines": [
+        312
+      ],
+      "language": "rust",
+      "code": "pub fn set_future_time_5m_centered_secs(candidates: &mut [CandidateScoringInputs]) {\n    let (sum, count) = candidates\n        .iter()\n        .filter_map(|c| c.phoenix_scores.home_future_time_5m_secs)\n        .filter(|secs| secs.is_finite())\n        .fold((0.0, 0u32), |(sum, count), secs| (sum + secs, count + 1));\n    let mean = (count > 0).then(|| sum / f64::from(count));\n    for c in candidates {\n        let secs = c\n            .phoenix_scores\n            .home_future_time_5m_secs\n            .filter(|secs| secs.is_finite());\n        c.future_time_5m_centered_secs = secs.zip(mean).map(|(secs, mean)| secs - mean);\n    }\n}"
+    },
+    {
+      "path": "home-mixer/scorers/phoenix_scorer.rs",
+      "startLine": 321,
+      "endLine": 325,
+      "highlightLines": [
+        324
+      ],
+      "language": "rust",
+      "code": "fn home_future_time_5m_secs(predictions: &PredictNextActions, tweet_id: u64) -> Option<f64> {\n    predictions\n        .candidate_continuous_value(&tweet_id, HOME_FUTURE_TIME_5M_INDEX)\n        .map(|value| value * HOME_FUTURE_TIME_5M_SCALE_SECS)\n}"
+    }
+  ],
+  "verified": true,
+  "order": 22
+}
