@@ -1,0 +1,53 @@
+{
+  "slug": "pasted-video-inherits-quality-labels",
+  "title": "Pasted videos now inherit quality labels from the original post",
+  "dek": "When a post embeds a video from another post, Home Mixer now carries over watermark, low resolution and static video flags.",
+  "publishedAt": "2026-12-18",
+  "topics": [
+    "scoring",
+    "safety"
+  ],
+  "commitSha": "706805e",
+  "commitDate": "2026-12-18",
+  "whatChanged": "Commit 706805e updates VMRanker::post_labels in home-mixer/scorers/vm_ranker.rs to look up safety labels for pasted_media_post_ids (from content_media.source_post_ids) alongside each post's own source_id, capped at EngagementLabelsMaxCandidates (default 200 in home-mixer/params/param.rs). It then calls with_video_quality_of in home-mixer/scorers/vm_ranker_engagement_labels.rs to merge only the original media post's video quality flags (VIDEO_HAS_THIRD_PARTY_WATERMARK, VIDEO_STATIC_OR_NEAR_STATIC and VIDEO_NOT_HIGH_RES) onto the post. VMRankerSendEngagementIneligible defaults to true, so home-mixer sends those three flags in CandidatePayload to the VM ranker by default. No code in the public vm-ranker crate reads those three flags yet. These are defaults in the public repo and live settings can differ.",
+  "meaningForCreators": "Copying a video link from another post will no longer shed its watermark, low resolution or static video flags when Home Mixer packages labels for the ranker. Only video quality labels carry over from the original media post, while negative sentiment and engagement ineligibility flags stay tied to the post itself or a reposted post. Because nothing in the public vm-ranker crate reads those three video flags yet, any ranking effect depends on whether a private ranker step uses them or X turns one on later, which is a reading of the code, not something X has stated.",
+  "action": "Do this: upload clean, high resolution original video instead of pasting a video link from a watermarked, low resolution or static clip.",
+  "snippets": [
+    {
+      "path": "home-mixer/scorers/vm_ranker.rs",
+      "startLine": 202,
+      "endLine": 214,
+      "highlightLines": [
+        207,
+        210
+      ],
+      "language": "rust",
+      "code": "        let by_id = fetch_post_labels(self.safety_label_client.as_ref(), ids).await;\n        candidates\n            .iter()\n            .map(|c| {\n                let own = by_id.get(&source_id(c)).copied().unwrap_or_default();\n                pasted_media_post_ids(c)\n                    .filter_map(|id| by_id.get(&id))\n                    .fold(own, |labels, original| {\n                        labels.with_video_quality_of(*original)\n                    })\n            })\n            .collect()\n    }"
+    },
+    {
+      "path": "home-mixer/scorers/vm_ranker.rs",
+      "startLine": 228,
+      "endLine": 233,
+      "highlightLines": [
+        228,
+        232
+      ],
+      "language": "rust",
+      "code": "fn pasted_media_post_ids(candidate: &PostCandidate) -> impl Iterator<Item = u64> + '_ {\n    candidate\n        .content_media\n        .iter()\n        .flat_map(|media| media.source_post_ids.iter().copied())\n}"
+    },
+    {
+      "path": "home-mixer/scorers/vm_ranker_engagement_labels.rs",
+      "startLine": 31,
+      "endLine": 38,
+      "highlightLines": [
+        33,
+        35,
+        36
+      ],
+      "language": "rust",
+      "code": "fn video_quality(labels: &SafetyLabelMap) -> VideoQualityLabels {\n    VideoQualityLabels {\n        third_party_watermark: labels\n            .contains_key(&SafetyLabelType::VIDEO_HAS_THIRD_PARTY_WATERMARK),\n        static_or_near_static: labels.contains_key(&SafetyLabelType::VIDEO_STATIC_OR_NEAR_STATIC),\n        not_high_res: labels.contains_key(&SafetyLabelType::VIDEO_NOT_HIGH_RES),\n    }\n}"
+    }
+  ],
+  "verified": true,
+  "order": 23
+}
